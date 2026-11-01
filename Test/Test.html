@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brothers Detailing - Before & After</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* SEKCJA */
+
+        .before-after-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .before-after-section h2 {
+            font-size: 42px;
+            color: #c1ff72;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .before-after-section p {
+            color: #a1a1aa;
+            margin-bottom: 35px;
+        }
+
+        /* KONTENER ZDJĘĆ */
+
+        .before-after {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 16 / 9;
+            margin: auto;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        /* ZDJĘCIE PO */
+
+        .after-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            inset: 0;
+        }
+
+        /* ZDJĘCIE PRZED */
+
+        .before-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .before-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 900px;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+        }
+
+        /* LINIA SUWAKA */
+
+        .slider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: #c1ff72;
+            z-index: 3;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        /* KÓŁKO SUWAKA */
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #c1ff72;
+            color: #080808;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* NAPISY PRZED / PO */
+
+        .label {
+            position: absolute;
+            bottom: 18px;
+            z-index: 4;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 9px 16px;
+            border-radius: 5px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .label-before {
+            left: 18px;
+        }
+
+        .label-after {
+            right: 18px;
+        }
+
+        /* SUWAK */
+
+        .before-after-range {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 5;
+        }
+
+        /* INFORMACJA */
+
+        .slider-info {
+            margin-top: 20px;
+            color: #777;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSYWNOŚĆ */
+
+        @media (max-width: 600px) {
+            .before-after-section {
+                padding: 50px 15px;
+            }
+
+            .before-after-section h2 {
+                font-size: 30px;
+            }
+
+            .before-after {
+                aspect-ratio: 4 / 3;
+            }
+
+            .before-container img {
+                width: calc(100vw - 30px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="before-after-section">
+
+        <h2>EFEKTY NASZEJ PRACY</h2>
+
+        <p>
+            Zobacz różnicę przed i po detailingu.
+        </p>
+
+        <div class="before-after">
+
+            <!-- ZDJĘCIE PO -->
+            <img src="Img/po.png" class="after-img" alt="Samochód po detailingu">
+
+            <!-- ZDJĘCIE PRZED -->
+            <div class="before-container">
+
+                <img src="Img/przed.png" alt="Samochód przed detailingiem">
+
+            </div>
+
+            <!-- LINIA -->
+            <div class="slider-line">
+
+                <div class="slider-button">
+                    ↔
+                </div>
+
+            </div>
+
+            <!-- NAPISY -->
+            <span class="label label-before">
+                PRZED
+            </span>
+
+            <span class="label label-after">
+                PO
+            </span>
+
+            <!-- OBSŁUGA SUWAKA -->
+            <input type="range" min="0" max="100" value="50" class="before-after-range"
+                aria-label="Porównaj zdjęcia przed i po">
+
+        </div>
+
+        <div class="slider-info">
+            ← PRZESUŃ SUWAK, ABY PORÓWNAĆ →
+        </div>
+
+    </section>
+
+    <script>
+
+        document.querySelectorAll(".before-after").forEach(slider => {
+
+            const range = slider.querySelector(".before-after-range");
+            const before = slider.querySelector(".before-container");
+            const line = slider.querySelector(".slider-line");
+
+            range.addEventListener("input", () => {
+
+                const value = range.value;
+
+                before.style.width = value + "%";
+                line.style.left = value + "%";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
